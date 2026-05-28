@@ -4,7 +4,7 @@ import { buildResumeHtml } from './resumeTemplates.js';
 export async function generatePdfBuffer(dossier, templateId = 'classic') {
   const html = buildResumeHtml(dossier, templateId);
   const browser = await puppeteer.launch({
-    headless: true,
+    headless: 'new',
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   });
   try {

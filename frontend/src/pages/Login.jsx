@@ -26,89 +26,109 @@ export default function Login() {
     }
   };
 
-  // const handleGoogleLogin = () => {
-  //   window.alert('Google sign-in will be available soon.');
-  // };
-
   return (
-    <div className="min-h-[80vh] flex items-center justify-center px-4 py-12 bg-slate-50 dark:bg-slate-900/50">
-      <div className="w-full max-w-md">
-        <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-primary-600 text-white shadow-xl shadow-primary-200 dark:shadow-none mb-6">
-            <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-          </div>
-          <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white mb-2">Welcome back</h1>
-          <p className="text-slate-500 dark:text-slate-400">Log in to your professional dashboard</p>
+    <div className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center px-6 sm:px-10 py-16 bg-[#0a0e1a] overflow-hidden">
+      {/* Faint grid + glow — same primitives as landing */}
+      <div
+        className="absolute inset-0 pointer-events-none opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_75%)]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+          backgroundSize: '56px 56px',
+        }}
+      />
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.18), transparent 65%)',
+        }}
+      />
+
+      <div className="relative w-full max-w-md">
+        <div className="mb-10">
+          <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/40 mb-4">
+            Sign in
+          </p>
+          <h1
+            className="font-medium text-white text-4xl sm:text-5xl leading-[1.05]"
+            style={{ letterSpacing: '-0.02em' }}
+          >
+            Welcome back,
+            <br />
+            <span className="text-white/45">continue your dossier.</span>
+          </h1>
         </div>
 
-        <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 p-8 sm:p-10 shadow-sm">
+        <div className="rounded-2xl bg-[#0a0e1a] border border-white/[0.14] p-7 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
             {error && (
-              <div className="p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 text-red-700 dark:text-red-400 text-sm flex items-center gap-3">
-                <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+              <div className="px-3 py-2.5 rounded-md bg-red-500/[0.06] border border-red-500/20 text-[13px] text-red-300 flex items-center gap-2">
+                <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                </svg>
                 {error}
               </div>
             )}
-            
+
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest ml-1">Email Address</label>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.206" /></svg>
-                </div>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="block w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white pl-11 pr-4 py-3.5 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none"
-                  placeholder="name@company.com"
-                />
-              </div>
+              <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-white/40">
+                Email address
+              </label>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@cognizant.com"
+                className="block w-full rounded-md border border-white/[0.16] bg-white/[0.02] text-white text-[14px] px-3.5 py-3 placeholder:text-white/25 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/10 focus:bg-white/[0.03] transition-colors"
+              />
             </div>
 
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between ml-1">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Password</label>
-                <a href="#" className="text-xs font-bold text-primary-600 hover:text-primary-700 transition-colors">Forgot?</a>
+              <div className="flex items-center justify-between">
+                <label className="block font-mono text-[10px] tracking-[0.18em] uppercase text-white/40">
+                  Password
+                </label>
+                <a href="#" className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/40 hover:text-white transition-colors">
+                  Forgot?
+                </a>
               </div>
-              <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
-                </div>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="block w-full rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white pl-11 pr-4 py-3.5 text-sm focus:ring-2 focus:ring-primary-500/20 focus:border-primary-500 transition-all outline-none"
-                  placeholder="••••••••"
-                />
-              </div>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="block w-full rounded-md border border-white/[0.16] bg-white/[0.02] text-white text-[14px] px-3.5 py-3 placeholder:text-white/25 focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/10 focus:bg-white/[0.03] transition-colors"
+              />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-4 rounded-2xl bg-primary-600 text-white font-bold hover:bg-primary-700 shadow-lg shadow-primary-200 dark:shadow-none transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 flex items-center justify-center gap-2 mt-4"
+              className="group inline-flex items-center justify-center gap-2 w-full pl-1.5 pr-5 py-2 rounded-full bg-white text-[#0a0e1a] text-[14px] font-medium hover:bg-white/90 disabled:opacity-60 transition-colors mt-2"
             >
               {loading ? (
-                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                <span className="w-4 h-4 border-2 border-[#0a0e1a]/20 border-t-[#0a0e1a] rounded-full animate-spin" />
               ) : (
                 <>
-                  Log in to Dashboard
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                  <span
+                    className="inline-flex items-center justify-center w-[20px] h-[20px] rounded-md bg-[#0a0e1a] text-white text-[11px]"
+                    aria-hidden="true"
+                  >
+                    ⌘
+                  </span>
+                  Sign in
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-8 pt-8 border-t border-slate-100 dark:border-slate-700 text-center">
-            <p className="text-sm text-slate-500 dark:text-slate-400">
+          <div className="mt-8 pt-6 border-t border-white/[0.14] text-center">
+            <p className="text-[13px] text-white/55">
               New to GenC Dossier?{' '}
-              <Link to="/signup" className="text-primary-600 font-bold hover:text-primary-700 transition-colors">
+              <Link to="/signup" className="text-white/85 hover:text-white underline underline-offset-2 decoration-white/30 hover:decoration-white/70 transition-colors">
                 Create an account
               </Link>
             </p>

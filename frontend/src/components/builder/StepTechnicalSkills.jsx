@@ -1,4 +1,6 @@
 import { Trash2 } from 'lucide-react';
+import { inputClass, errorBorderStyle, FieldError } from '../ui/form';
+
 function TagList({ items, onChange, placeholder, baseKey, validationErrors = {} }) {
   const add = () => onChange([...(items || []), '']);
   const set = (i, v) => {
@@ -10,35 +12,41 @@ function TagList({ items, onChange, placeholder, baseKey, validationErrors = {} 
 
   return (
     <div className="space-y-2">
-      {(items || []).map((item, i) => (
-        <div key={i} className="flex gap-2">
-          <input
-            type="text"
-            value={item}
-            onChange={(e) => set(i, e.target.value)}
-            placeholder={placeholder}
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
-            style={
-              baseKey && validationErrors[`${baseKey}.${i}`]
-                ? { border: '1px solid red' }
-                : undefined
-            }
-          />
-          {baseKey && validationErrors[`${baseKey}.${i}`] && (
-            <p style={{ fontSize: 'small', color: 'red' }}>Please fill this detail</p>
-          )}
-          <button
-            type="button"
-            onClick={() => remove(i)}
-            className="text-red-600 dark:text-red-400 px-2 hover:scale-110 transition-transform"
-            aria-label="Delete item"
-          >
-            <Trash2 size={18} strokeWidth={2} />
-          </button>
-        </div>
-      ))}
-      <button type="button" onClick={add} className="text-sm text-primary-600 dark:text-primary-400 hover:underline">
-        + Add item
+      {(items || []).map((item, i) => {
+        const hasError = baseKey && validationErrors[`${baseKey}.${i}`];
+        return (
+          <div key={i}>
+            <div className="flex items-center gap-2">
+              <input
+                type="text"
+                value={item}
+                onChange={(e) => set(i, e.target.value)}
+                placeholder={placeholder}
+                className={`${inputClass} mt-0 flex-1`}
+                style={hasError ? errorBorderStyle : undefined}
+              />
+              <button
+                type="button"
+                onClick={() => remove(i)}
+                className="shrink-0 inline-flex items-center justify-center w-9 h-9 rounded-md border border-white/[0.16] text-white/50 hover:text-red-400 hover:border-red-500/30 transition-colors"
+                aria-label="Delete item"
+              >
+                <Trash2 size={14} strokeWidth={2} />
+              </button>
+            </div>
+            <FieldError show={hasError} />
+          </div>
+        );
+      })}
+      <button
+        type="button"
+        onClick={add}
+        className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[12px] font-medium text-white/55 hover:text-white hover:bg-white/[0.04] transition-colors"
+      >
+        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+        </svg>
+        Add item
       </button>
     </div>
   );
@@ -46,7 +54,7 @@ function TagList({ items, onChange, placeholder, baseKey, validationErrors = {} 
 
 const CATEGORIES = [
   { key: 'programming', label: 'Programming languages' },
-  { key: 'fullstack', label: 'Frameworks / Full stack' },
+  { key: 'fullstack', label: 'Frameworks · Full stack' },
   { key: 'tools', label: 'Tools' },
   { key: 'certifications', label: 'Certifications' },
 ];
@@ -62,11 +70,12 @@ export default function StepTechnicalSkills({ data, update, validationErrors = {
   };
 
   return (
-    <section className="space-y-6">
-      <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">Technical skills</h2>
+    <section className="space-y-5">
       {CATEGORIES.map(({ key, label }) => (
-        <div key={key} className="p-4 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800">
-          <h3 className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-3">{label}</h3>
+        <div key={key} className="rounded-2xl border border-white/[0.14] bg-white/[0.02] p-5 sm:p-6">
+          <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/40 mb-4">
+            {label}
+          </p>
           <TagList
             items={getItems(key)}
             onChange={(items) => setItems(key, items)}

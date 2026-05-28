@@ -2,6 +2,16 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { getLatestDossier } from '../api/client';
 
+const ACCENT_GRADIENT = 'linear-gradient(135deg, #6366f1, #c084fc 50%, #f472b6)';
+
+function MonoEyebrow({ children }) {
+  return (
+    <p className="font-mono text-[11px] tracking-[0.18em] uppercase text-white/40 mb-4">
+      {children}
+    </p>
+  );
+}
+
 export default function Home() {
   const [dossier, setDossier] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -19,155 +29,232 @@ export default function Home() {
 
   if (loading) {
     return (
-      <div className="max-w-6xl mx-auto px-4 py-16 flex justify-center items-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary-600"></div>
+      <div className="min-h-[60vh] flex items-center justify-center bg-[#0a0e1a]">
+        <span className="w-6 h-6 border-2 border-white/15 border-t-white/70 rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10 md:py-16">
-      <div className="mb-12">
-        <h1 className="font-display text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-2">
-          {dossier ? `Welcome back, ${dossier.profile?.name || 'User'}!` : 'Welcome to GenC Dossier'}
-        </h1>
-        <p className="text-slate-600 dark:text-slate-400 text-lg">
-          {dossier 
-            ? 'Manage your professional brand and keep your dossier up to date.' 
-            : 'Get started by creating your professional dossier and portfolio.'}
-        </p>
-      </div>
+    <div className="bg-[#0a0e1a]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-16 sm:py-20">
+        {/* Page header */}
+        <div className="mb-12">
+          <MonoEyebrow>Dashboard</MonoEyebrow>
+          <h1
+            className="font-medium text-white text-4xl sm:text-5xl leading-[1.05]"
+            style={{ letterSpacing: '-0.02em' }}
+          >
+            {dossier ? `Welcome back, ${dossier.profile?.name?.split(' ')[0] || 'there'}.` : 'Welcome,'}
+            <br />
+            <span className="text-white/45">
+              {dossier ? 'your dossier is ready to share.' : 'let’s build your first dossier.'}
+            </span>
+          </h1>
+        </div>
 
-      <div className="max-w-6xl mx-auto">
-        <div className="space-y-8">
-          {!dossier ? (
-            <div className="p-8 rounded-3xl bg-gradient-to-br from-primary-600 to-primary-800 text-white shadow-xl shadow-primary-200 dark:shadow-none overflow-hidden relative group">
-              <div className="relative z-10 text-center py-8">
-                <h2 className="text-3xl font-bold mb-4">Create your first dossier</h2>
-                <p className="text-primary-100 mb-8 max-w-md mx-auto">
-                  Build a professional LaTeX resume and a stunning web portfolio in minutes. 
-                  Share your link with recruiters instantly.
-                </p>
+        {!dossier ? (
+          // Empty state — promo card matching CTA section pattern from landing
+          <div className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0a0e1a] p-10 sm:p-14 text-center">
+            <div
+              className="absolute inset-0 pointer-events-none opacity-50 [mask-image:radial-gradient(ellipse_at_center,black_10%,transparent_70%)]"
+              style={{
+                backgroundImage:
+                  'linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                backgroundSize: '56px 56px',
+              }}
+            />
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(99, 102, 241, 0.2), transparent 65%)',
+              }}
+            />
+            <div className="relative">
+              <h2
+                className="font-medium text-white text-3xl sm:text-4xl leading-[1.05] max-w-xl mx-auto"
+                style={{ letterSpacing: '-0.02em' }}
+              >
+                Create your first dossier.
+              </h2>
+              <p className="mt-5 text-white/55 max-w-md mx-auto leading-relaxed">
+                A professional LaTeX resume and a public web portfolio, built section by section.
+              </p>
+              <div className="mt-10 flex justify-center">
                 <Link
                   to="/build"
-                  className="inline-flex items-center px-8 py-4 bg-white text-primary-700 font-bold rounded-xl hover:bg-primary-50 transition-colors shadow-lg text-lg"
+                  className="group inline-flex items-center gap-2 pl-1.5 pr-5 py-1.5 rounded-full bg-white text-[#0a0e1a] text-[14px] font-medium hover:bg-white/90 transition-colors"
                 >
-                  Start Building
-                  <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                  </svg>
+                  <span
+                    className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-md bg-[#0a0e1a] text-white text-[11px]"
+                    aria-hidden="true"
+                  >
+                    ⌘
+                  </span>
+                  Start building
                 </Link>
               </div>
-              <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-primary-500/20 rounded-full blur-3xl group-hover:bg-primary-400/30 transition-colors"></div>
             </div>
-          ) : (
-            <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden">
-              <div className="p-8 border-b border-slate-100 dark:border-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-1">Your Dossier</h2>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">Overview of your professional profile</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <Link
-                    to="/build"
-                    className="px-5 py-2.5 bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold rounded-xl hover:bg-slate-200 dark:hover:bg-slate-600 transition text-sm"
+          </div>
+        ) : (
+          <>
+            {/* Action row */}
+            <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+              <div>
+                <MonoEyebrow>Your dossier</MonoEyebrow>
+                <p className="text-white/55 text-sm max-w-md leading-relaxed">
+                  An overview of what reviewers will see. Edit any section to update your dossier.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Link
+                  to="/app/profile"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-white/15 text-white text-[13px] font-medium hover:bg-white/[0.04] transition-colors"
+                >
+                  View profile
+                </Link>
+                <Link
+                  to="/build"
+                  className="inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-white text-[#0a0e1a] text-[13px] font-medium hover:bg-white/90 transition-colors"
+                >
+                  <span
+                    className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-md bg-[#0a0e1a] text-white text-[11px]"
+                    aria-hidden="true"
                   >
-                    Edit Dossier
-                  </Link>
-                  <Link
-                    to="/app/profile"
-                    className="px-5 py-2.5 bg-primary-600 text-white font-semibold rounded-xl hover:bg-primary-700 transition shadow-md shadow-primary-100 dark:shadow-none text-sm"
-                  >
-                    View Profile Details
-                  </Link>
+                    ⌘
+                  </span>
+                  Edit dossier
+                </Link>
+              </div>
+            </div>
+
+            {/* Hairline bento: Core / Skills / Achievements */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.12] rounded-2xl overflow-hidden border border-white/[0.14]">
+              {/* Core information */}
+              <div className="p-7 bg-[#0a0e1a]">
+                <p className="font-mono text-[10px] tracking-[0.22em] text-white/35 uppercase mb-6">
+                  Core information
+                </p>
+                <div className="flex items-center gap-4">
+                  {dossier.profile?.photoUrl ? (
+                    <img
+                      src={dossier.profile.photoUrl}
+                      alt=""
+                      className="w-14 h-14 rounded-xl object-cover border border-white/10"
+                    />
+                  ) : (
+                    <div
+                      className="w-14 h-14 rounded-xl flex items-center justify-center text-white text-base font-medium"
+                      style={{ background: ACCENT_GRADIENT }}
+                    >
+                      {(dossier.profile?.name || 'U').charAt(0).toUpperCase()}
+                    </div>
+                  )}
+                  <div className="min-w-0">
+                    <p className="font-medium text-white text-[15px] truncate">{dossier.profile?.name || '—'}</p>
+                    <p className="text-[13px] text-white/65 truncate">{dossier.profile?.role || 'Role not set'}</p>
+                    <p className="text-[11px] font-mono text-white/40 truncate mt-0.5">
+                      {dossier.profile?.location || '—'}
+                    </p>
+                  </div>
                 </div>
               </div>
-              
-              <div className="p-8 grid lg:grid-cols-12 gap-10">
-                {/* Left Side: Core Info, Skills, Achievements */}
-                <div className="lg:col-span-7 space-y-10">
-                  {/* Top Row: Core Info & Skills Overview */}
-                  <div className="grid md:grid-cols-2 gap-8">
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Core Information</h3>
-                      <div className="flex items-center gap-4">
-                        {dossier.profile?.photoUrl ? (
-                          <img src={dossier.profile.photoUrl} className="w-16 h-16 rounded-2xl object-cover border-2 border-slate-100 dark:border-slate-700" alt="" />
-                        ) : (
-                          <div className="w-16 h-16 rounded-2xl bg-primary-50 dark:bg-primary-900/30 flex items-center justify-center text-2xl">👤</div>
-                        )}
-                        <div>
-                          <div className="font-bold text-slate-900 dark:text-white">{dossier.profile?.name}</div>
-                          <div className="text-sm text-primary-600 dark:text-primary-400 font-medium">{dossier.profile?.role || 'Role not set'}</div>
-                          <div className="text-xs text-slate-500 mt-0.5">{dossier.profile?.location}</div>
+
+              {/* Skills */}
+              <div className="p-7 bg-[#0a0e1a]">
+                <p className="font-mono text-[10px] tracking-[0.22em] text-white/35 uppercase mb-6">
+                  Skills overview
+                </p>
+                {(() => {
+                  const flat = (dossier.technicalSkills || []).flatMap((c) => c.items || []).filter(Boolean).slice(0, 8);
+                  if (!flat.length) {
+                    return <p className="text-sm text-white/40 italic">No skills added yet.</p>;
+                  }
+                  return (
+                    <div className="flex flex-wrap gap-1.5">
+                      {flat.map((s, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-1 rounded-md bg-white/[0.02] border border-white/[0.14] text-[11px] font-medium text-white/75"
+                        >
+                          {s}
+                        </span>
+                      ))}
+                    </div>
+                  );
+                })()}
+              </div>
+
+              {/* Achievements */}
+              <div className="p-7 bg-[#0a0e1a]">
+                <p className="font-mono text-[10px] tracking-[0.22em] text-white/35 uppercase mb-6">
+                  Achievements
+                </p>
+                {dossier.achievements?.length > 0 ? (
+                  <ul className="space-y-2">
+                    {dossier.achievements.slice(0, 4).map((a, i) => (
+                      <li key={i} className="flex items-start gap-2 text-[13px] text-white/75 leading-snug">
+                        <svg className="w-3.5 h-3.5 text-[#4ade80] mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className="line-clamp-2">{a.title || a.description || 'Achievement'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-sm text-white/40 italic">No achievements added yet.</p>
+                )}
+              </div>
+            </div>
+
+            {/* Projects */}
+            <div className="mt-10">
+              <div className="flex items-baseline justify-between mb-5">
+                <MonoEyebrow>Projects</MonoEyebrow>
+                <span className="font-mono text-[11px] text-white/35 tabular-nums">
+                  {projects.length.toString().padStart(2, '0')} total
+                </span>
+              </div>
+              {projects.length > 0 ? (
+                <div className="grid md:grid-cols-2 gap-5">
+                  {projects.slice(0, 4).map((p, i) => (
+                    <div
+                      key={i}
+                      className="p-6 rounded-2xl border border-white/[0.14] bg-[#0a0e1a] hover:border-white/15 transition-colors"
+                    >
+                      <p className="font-medium text-white text-[15px] mb-1 truncate" style={{ letterSpacing: '-0.01em' }}>
+                        {p.title || 'Untitled project'}
+                      </p>
+                      <p className="font-mono text-[10px] tracking-[0.18em] uppercase text-white/40 mb-3">
+                        {p.role || '—'}
+                      </p>
+                      <p className="text-[13px] text-white/55 leading-relaxed line-clamp-3">
+                        {p.description || 'No description provided.'}
+                      </p>
+                      {p.techStack?.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {p.techStack.slice(0, 4).map((t, j) => (
+                            <span
+                              key={j}
+                              className="px-2 py-0.5 rounded bg-white/[0.02] border border-white/[0.14] text-[10px] font-mono text-white/65"
+                            >
+                              {t}
+                            </span>
+                          ))}
                         </div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Skills Overview</h3>
-                      <div className="flex flex-wrap gap-2">
-                        {dossier.technicalSkills?.slice(0, 2).map((cat) => 
-                          cat.items?.slice(0, 4).map((skill, i) => (
-                            <span key={i} className="px-3 py-1 bg-slate-50 dark:bg-slate-700/50 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium border border-slate-100 dark:border-slate-600">
-                              {skill}
-                            </span>
-                          ))
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Achievements below Core Info and Skills */}
-                  <div>
-                    <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Achievements</h3>
-                    <div className="grid sm:grid-cols-2 gap-4">
-                      {dossier.achievements?.length > 0 ? (
-                        dossier.achievements.slice(0, 4).map((achievement, i) => (
-                          <div key={i} className="flex items-start gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/30 border border-slate-100 dark:border-slate-800">
-                            <span className="text-amber-500 mt-0.5 text-sm">★</span>
-                            <span className="text-sm text-slate-700 dark:text-slate-300 line-clamp-2">
-                              {achievement.title || achievement.description || 'Achievement'}
-                            </span>
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-sm text-slate-500 italic">No achievements added yet.</p>
                       )}
                     </div>
-                  </div>
+                  ))}
                 </div>
-
-                {/* Right Side: Projects Overview */}
-                <div className="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-100 dark:border-slate-700 pt-8 lg:pt-0 lg:pl-10">
-                  <h3 className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Projects Overview</h3>
-                  <div className="space-y-4">
-                    {projects.length > 0 ? (
-                      projects.slice(0, 2).map((proj, idx) => (
-                        <div key={idx} className="p-5 rounded-2xl bg-primary-50/30 dark:bg-primary-900/10 border border-primary-100/50 dark:border-primary-900/20">
-                          <div className="font-bold text-md text-slate-900 dark:text-white mb-1 truncate">{proj.title || 'Untitled Project'}</div>
-                          <div className="text-xs text-primary-600 dark:text-primary-400 font-semibold mb-2 uppercase tracking-wider">{proj.role}</div>
-                          <div className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
-                            {proj.description || 'No description provided.'}
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-900/50 border border-dashed border-slate-200 dark:border-slate-700 text-center">
-                        <p className="text-sm text-slate-500 italic">No projects added yet.</p>
-                      </div>
-                    )}
-                    {projects.length > 2 && (
-                      <p className="text-center text-xs text-slate-400 font-medium italic">
-                        + {projects.length - 2} more projects
-                      </p>
-                    )}
-                  </div>
+              ) : (
+                <div className="rounded-2xl border border-dashed border-white/10 p-10 text-center">
+                  <p className="text-sm text-white/45 italic">No projects added yet.</p>
                 </div>
-              </div>
+              )}
             </div>
-          )}
-        </div>
+          </>
+        )}
       </div>
     </div>
   );

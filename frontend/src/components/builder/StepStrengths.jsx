@@ -1,4 +1,6 @@
 import { Trash2 } from 'lucide-react';
+import { inputClass } from '../ui/form';
+
 export default function StepStrengths({ data, update }) {
   const list = data.strengths || [];
 
@@ -11,18 +13,20 @@ export default function StepStrengths({ data, update }) {
   };
 
   return (
-    <section className="space-y-4">
-      <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">Skills & strengths (soft skills)</h2>
-      <p className="text-slate-600 dark:text-slate-300 text-sm">e.g. Communication, teamwork, problem-solving</p>
+    <section className="space-y-5">
+      <p className="text-[13px] text-white/55 leading-relaxed">
+        Soft skills that complement your technical profile. e.g. communication, teamwork, problem-solving.
+      </p>
+
       {list.map((item, i) => (
-        <div key={i} className="p-4 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 flex gap-3">
+        <div key={i} className="rounded-2xl border border-white/[0.14] bg-white/[0.02] p-4 sm:p-5 flex gap-3">
           <input
             type="text"
             required
-            placeholder="Strength name"
+            placeholder="Strength"
             value={item.name || ''}
             onChange={(e) => change(i, 'name', e.target.value)}
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
+            className={`${inputClass} mt-0 flex-1`}
           />
           <input
             type="text"
@@ -30,24 +34,28 @@ export default function StepStrengths({ data, update }) {
             placeholder="Brief description"
             value={item.description || ''}
             onChange={(e) => change(i, 'description', e.target.value)}
-            className="flex-1 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
+            className={`${inputClass} mt-0 flex-1`}
           />
           <button
             type="button"
             onClick={() => remove(i)}
-            className="text-red-600 dark:text-red-400 p-1 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-md transition-colors shrink-0"
+            className="shrink-0 inline-flex items-center justify-center w-10 h-10 mt-1 rounded-md border border-white/[0.16] text-white/50 hover:text-red-400 hover:border-red-500/30 transition-colors"
             aria-label="Delete"
           >
-            <Trash2 size={16} strokeWidth={2.5} />
+            <Trash2 size={14} strokeWidth={2} />
           </button>
         </div>
       ))}
+
       <button
         type="button"
         onClick={add}
-        className="px-4 py-2 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary-500"
+        className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md border border-dashed border-white/15 text-[13px] font-medium text-white/55 hover:border-white/30 hover:text-white hover:bg-white/[0.02] transition-colors"
       >
-        + Add strength
+        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+        </svg>
+        Add strength
       </button>
     </section>
   );

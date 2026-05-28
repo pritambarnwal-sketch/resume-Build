@@ -10,7 +10,9 @@ async function getPdfBuffer(dossier, templateId) {
   try {
     return await generatePdfFromLatex(dossier, templateId);
   } catch (latexErr) {
-    console.warn('LaTeX PDF failed, falling back to HTML PDF:', latexErr.message);
+    if (latexErr.code !== 'PDFLATEX_MISSING') {
+      console.warn('LaTeX PDF failed, falling back to HTML PDF:', latexErr.message);
+    }
     return await generatePdfBuffer(dossier, templateId);
   }
 }

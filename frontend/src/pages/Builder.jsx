@@ -18,55 +18,6 @@ import StepStrengths from '../components/builder/StepStrengths';
 import StepOutput from '../components/builder/StepOutput';
 import StepTemplates from '../components/builder/StepTemplates';
 
-const STEP_ICONS = {
-  profile: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-    </svg>
-  ),
-  education: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l9-5-9-5-9 5 9 5z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-    </svg>
-  ),
-  skills: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-    </svg>
-  ),
-  capstone: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-    </svg>
-  ),
-  achievements: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
-    </svg>
-  ),
-  sports: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-    </svg>
-  ),
-  strengths: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-  ),
-  output: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-    </svg>
-  ),
-  templates: (cls) => (
-    <svg className={cls} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6z" />
-    </svg>
-  ),
-};
-
 const STEPS = [
   { id: 'profile', title: 'Profile', component: StepProfile },
   { id: 'education', title: 'Education', component: StepEducation },
@@ -389,31 +340,32 @@ export default function Builder() {
   const currentPortfolio = portfolios.find((p) => p.template === currentTemplateSlug) || null;
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="flex flex-col lg:flex-row gap-8 lg:items-start">
-          
-          {/* Sidebar Navigation - Desktop */}
+    <div className="min-h-[calc(100vh-4rem)] bg-[#0a0e1a]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 py-12 sm:py-16">
+        <div className="flex flex-col lg:flex-row gap-10 lg:items-start">
+
+          {/* Sidebar — desktop */}
           <aside className="hidden lg:block w-72 shrink-0 sticky top-24">
-            <div className="bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden p-4">
-              <div className="mb-6 px-4 pt-2">
-                <h2 className="text-xs font-bold text-slate-400 uppercase tracking-widest">Builder Steps</h2>
-                <div className="mt-4 flex items-center gap-3">
-                  <div className="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
-                    <div 
-                      className="h-full bg-primary-600 transition-all duration-500 ease-out"
+            <div className="rounded-2xl border border-white/[0.14] bg-[#0a0e1a] p-5">
+              <div className="mb-5 px-1">
+                <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/40 mb-3">
+                  Builder steps
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="flex-1 h-1 rounded-full bg-white/[0.12] overflow-hidden">
+                    <div
+                      className="h-full bg-white transition-all duration-500 ease-out"
                       style={{ width: `${((step + 1) / STEPS.length) * 100}%` }}
                     />
                   </div>
-                  <span className="text-xs font-bold text-primary-600 dark:text-primary-400">
+                  <span className="font-mono text-[11px] text-white/65 tabular-nums">
                     {Math.round(((step + 1) / STEPS.length) * 100)}%
                   </span>
                 </div>
               </div>
-              
-              <nav className="space-y-1">
+
+              <nav className="flex flex-col gap-px">
                 {STEPS.map((s, i) => {
-                  const Icon = STEP_ICONS[s.id];
                   const isActive = step === i;
                   const isPast = step > i;
                   return (
@@ -426,23 +378,21 @@ export default function Builder() {
                         }
                         setStep(i);
                       }}
-                      className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all duration-200 group ${
-                        isActive 
-                          ? 'bg-primary-600 text-white shadow-lg shadow-primary-200 dark:shadow-none' 
+                      className={`group w-full flex items-center gap-3 px-3 py-2.5 rounded-md text-[13px] font-medium transition-colors ${
+                        isActive
+                          ? 'bg-white/[0.12] text-white'
                           : isPast
-                          ? 'text-slate-900 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700'
-                          : 'text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          ? 'text-white/75 hover:bg-white/[0.03] hover:text-white'
+                          : 'text-white/40 hover:bg-white/[0.03] hover:text-white/75'
                       }`}
                     >
-                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${
-                        isActive ? 'bg-white/20' : isPast ? 'bg-primary-50 dark:bg-primary-900/20 text-primary-600 dark:text-primary-400' : 'bg-slate-100 dark:bg-slate-800'
-                      }`}>
-                        {Icon && Icon('w-4 h-4')}
-                      </div>
+                      <span className="font-mono text-[10px] tabular-nums text-white/40 group-hover:text-white/65">
+                        {String(i + 1).padStart(2, '0')}
+                      </span>
                       <span className="flex-1 text-left">{s.title}</span>
                       {isPast && !isActive && (
-                        <svg className="w-4 h-4 text-primary-500" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        <svg className="w-3.5 h-3.5 text-[#4ade80]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                         </svg>
                       )}
                     </button>
@@ -452,12 +402,14 @@ export default function Builder() {
             </div>
           </aside>
 
-          {/* Main Content Area */}
+          {/* Main */}
           <div className="flex-1 min-w-0 max-w-4xl">
-            {/* Header - Mobile Only */}
+            {/* Mobile step strip */}
             <header className="mb-8 lg:hidden">
-              <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">Build your dossier</h1>
-              <div className="flex items-center gap-2 overflow-x-auto pb-4 scrollbar-hide">
+              <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/40 mb-3">
+                Build dossier
+              </p>
+              <div className="flex items-center gap-1.5 overflow-x-auto pb-3">
                 {STEPS.map((s, i) => (
                   <button
                     key={s.id}
@@ -468,38 +420,54 @@ export default function Builder() {
                       }
                       setStep(i);
                     }}
-                    className={`shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
-                      step === i ? 'bg-primary-600 text-white shadow-lg shadow-primary-200' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-400'
+                    className={`shrink-0 w-9 h-9 rounded-md border text-[12px] font-mono tabular-nums transition-colors ${
+                      step === i
+                        ? 'bg-white text-[#0a0e1a] border-white'
+                        : step > i
+                        ? 'bg-white/[0.04] border-white/10 text-white/75'
+                        : 'border-white/10 text-white/40'
                     }`}
+                    aria-label={s.title}
                   >
-                    {STEP_ICONS[s.id] && STEP_ICONS[s.id]('w-5 h-5')}
+                    {String(i + 1).padStart(2, '0')}
                   </button>
                 ))}
               </div>
             </header>
 
-            <div className="bg-white dark:bg-slate-800 rounded-[2rem] border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden min-h-[60vh] flex flex-col">
+            <div className="rounded-2xl border border-white/[0.14] bg-[#0a0e1a] overflow-hidden min-h-[60vh] flex flex-col">
               {error && (
-                <div className="m-6 p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-700 dark:text-red-300 text-sm flex items-center gap-3">
-                  <svg className="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" /></svg>
+                <div className="mx-6 mt-6 px-3 py-2.5 rounded-md bg-red-500/[0.06] border border-red-500/20 text-[13px] text-red-300 flex items-center gap-2">
+                  <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4a2 2 0 00-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z" />
+                  </svg>
                   {error}
                 </div>
               )}
 
               <div className="p-6 sm:p-10 flex-1">
-                <div className="mb-8 flex items-center justify-between">
-                   <div>
-                     <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{currentStep.title}</h2>
-                     <p className="text-slate-500 dark:text-slate-400 text-sm mt-1">Section {step + 1} of {STEPS.length}</p>
-                   </div>
-                   <div className="hidden sm:block">
-                      <div className="text-right">
-                        <div className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Dossier Status</div>
-                        <div className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${savedId ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' : 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400'}`}>
-                          {savedId ? 'Synced to Cloud' : 'Draft Only'}
-                        </div>
-                      </div>
-                   </div>
+                <div className="mb-8 flex items-start justify-between gap-4">
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/40 mb-2">
+                      Section {String(step + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}
+                    </p>
+                    <h2
+                      className="font-medium text-white text-3xl sm:text-4xl leading-[1.05]"
+                      style={{ letterSpacing: '-0.02em' }}
+                    >
+                      {currentStep.title}
+                    </h2>
+                  </div>
+                  <div className="hidden sm:block">
+                    <span className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-md border text-[10px] font-mono uppercase tracking-wide ${
+                      savedId
+                        ? 'border-white/10 text-white/70'
+                        : 'border-white/10 text-white/45'
+                    }`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${savedId ? 'bg-[#4ade80] animate-pulse' : 'bg-white/30'}`} />
+                      {savedId ? 'Synced' : 'Draft'}
+                    </span>
+                  </div>
                 </div>
 
                 {StepComponent && (
@@ -531,20 +499,22 @@ export default function Builder() {
                 )}
               </div>
 
-              {/* Navigation Footer */}
-              <div className="px-6 sm:px-10 py-6 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between gap-4">
+              {/* Footer nav */}
+              <div className="px-6 sm:px-10 py-5 border-t border-white/[0.14] flex items-center justify-between gap-4">
                 <button
                   type="button"
                   onClick={() => setStep((s) => Math.max(s - 1, 0))}
                   disabled={step === 0}
-                  className="flex items-center gap-2 px-6 py-3 rounded-2xl text-slate-600 dark:text-slate-300 font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors disabled:opacity-0"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-[13px] text-white/65 hover:text-white hover:bg-white/[0.04] transition-colors disabled:opacity-0"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" />
+                  </svg>
                   Back
                 </button>
-                
+
                 <div className="flex items-center gap-3">
-                  {step < STEPS.length - 1 ? (
+                  {step < STEPS.length - 1 && (
                     <button
                       type="button"
                       onClick={async () => {
@@ -554,12 +524,21 @@ export default function Builder() {
                         if (ok) setStep((s) => Math.min(s + 1, STEPS.length - 1));
                       }}
                       disabled={loading}
-                      className="group flex items-center gap-2 px-8 py-3 rounded-2xl bg-primary-600 text-white font-bold hover:bg-primary-700 shadow-xl shadow-primary-200 dark:shadow-none transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                      className="group inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-white text-[#0a0e1a] text-[13px] font-medium hover:bg-white/90 disabled:opacity-60 transition-colors"
                     >
-                      {loading ? 'Saving...' : 'Save & Continue'}
-                      {!loading && <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>}
+                      {loading ? (
+                        <span className="w-4 h-4 border-2 border-[#0a0e1a]/20 border-t-[#0a0e1a] rounded-full animate-spin" />
+                      ) : (
+                        <span
+                          className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-md bg-[#0a0e1a] text-white text-[11px]"
+                          aria-hidden="true"
+                        >
+                          ⌘
+                        </span>
+                      )}
+                      {loading ? 'Saving' : 'Save & continue'}
                     </button>
-                  ) : null}
+                  )}
                 </div>
               </div>
             </div>

@@ -1,3 +1,5 @@
+import { inputClass, errorBorderStyle, FieldError, secondaryButtonClass } from '../ui/form';
+
 export default function StepEducation({ data, update, validationErrors = {} }) {
   const list = data.education || [];
 
@@ -15,82 +17,92 @@ export default function StepEducation({ data, update, validationErrors = {} }) {
     update('education', next);
   };
 
+  const errStyle = (key) => (validationErrors[key] ? errorBorderStyle : undefined);
+
   return (
-    <section className="space-y-4">
-      <h2 className="font-display text-lg font-semibold text-slate-900 dark:text-white">Education</h2>
+    <section className="space-y-5">
       {list.map((edu, i) => (
-        <div key={i} className="p-4 rounded-xl border border-slate-200 dark:border-slate-600 bg-white dark:bg-slate-800 space-y-3">
+        <div key={i} className="rounded-2xl border border-white/[0.14] bg-white/[0.02] p-5 sm:p-6 space-y-4">
           <div className="flex justify-between items-center">
-            <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Qualification {i + 1}</span>
-            <button type="button" onClick={() => remove(i)} className="text-red-600 dark:text-red-400 text-sm hover:underline">
+            <p className="font-mono text-[10px] tracking-[0.22em] uppercase text-white/40">
+              Qualification {String(i + 1).padStart(2, '0')}
+            </p>
+            <button
+              type="button"
+              onClick={() => remove(i)}
+              className="text-[12px] font-medium text-white/50 hover:text-red-400 transition-colors"
+            >
               Remove
             </button>
           </div>
-          <div className="grid sm:grid-cols-2 gap-3">
-            <input
-              type="text"
-              placeholder="Degree"
-              value={edu.degree || ''}
-              onChange={(e) => change(i, 'degree', e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
-              style={validationErrors[`education.${i}.degree`] ? { border: '1px solid red' } : undefined}
-            />
-            {validationErrors[`education.${i}.degree`] && (
-              <p style={{ fontSize: 'small', color: 'red', gridColumn: '1 / -1' }}>Please fill this detail</p>
-            )}
-            <input
-              type="text"
-              placeholder="Institution"
-              value={edu.institution || ''}
-              onChange={(e) => change(i, 'institution', e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
-              style={validationErrors[`education.${i}.institution`] ? { border: '1px solid red' } : undefined}
-            />
-            {validationErrors[`education.${i}.institution`] && (
-              <p style={{ fontSize: 'small', color: 'red', gridColumn: '1 / -1' }}>Please fill this detail</p>
-            )}
-            <input
-              type="text"
-              placeholder="Year"
-              value={edu.year || ''}
-              onChange={(e) => change(i, 'year', e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
-              style={validationErrors[`education.${i}.year`] ? { border: '1px solid red' } : undefined}
-            />
-            {validationErrors[`education.${i}.year`] && (
-              <p style={{ fontSize: 'small', color: 'red', gridColumn: '1 / -1' }}>Please fill this detail</p>
-            )}
-            <input
-              type="text"
-              placeholder="Stream"
-              value={edu.stream || ''}
-              onChange={(e) => change(i, 'stream', e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2"
-              style={validationErrors[`education.${i}.stream`] ? { border: '1px solid red' } : undefined}
-            />
-            {validationErrors[`education.${i}.stream`] && (
-              <p style={{ fontSize: 'small', color: 'red', gridColumn: '1 / -1' }}>Please fill this detail</p>
-            )}
-            <input
-              type="text"
-              placeholder="Percentage / CGPA"
-              value={edu.percentage || ''}
-              onChange={(e) => change(i, 'percentage', e.target.value)}
-              className="rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 px-3 py-2 sm:col-span-2"
-              style={validationErrors[`education.${i}.percentage`] ? { border: '1px solid red' } : undefined}
-            />
-            {validationErrors[`education.${i}.percentage`] && (
-              <p style={{ fontSize: 'small', color: 'red', gridColumn: '1 / -1' }}>Please fill this detail</p>
-            )}
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div>
+              <input
+                type="text"
+                placeholder="Degree"
+                value={edu.degree || ''}
+                onChange={(e) => change(i, 'degree', e.target.value)}
+                className={inputClass}
+                style={errStyle(`education.${i}.degree`)}
+              />
+              <FieldError show={validationErrors[`education.${i}.degree`]} />
+            </div>
+            <div>
+              <input
+                type="text"
+                placeholder="Institution"
+                value={edu.institution || ''}
+                onChange={(e) => change(i, 'institution', e.target.value)}
+                className={inputClass}
+                style={errStyle(`education.${i}.institution`)}
+              />
+              <FieldError show={validationErrors[`education.${i}.institution`]} />
+            </div>
+            <div>
+              <input
+                type="text"
+                placeholder="Year"
+                value={edu.year || ''}
+                onChange={(e) => change(i, 'year', e.target.value)}
+                className={inputClass}
+                style={errStyle(`education.${i}.year`)}
+              />
+              <FieldError show={validationErrors[`education.${i}.year`]} />
+            </div>
+            <div>
+              <input
+                type="text"
+                placeholder="Stream"
+                value={edu.stream || ''}
+                onChange={(e) => change(i, 'stream', e.target.value)}
+                className={inputClass}
+                style={errStyle(`education.${i}.stream`)}
+              />
+              <FieldError show={validationErrors[`education.${i}.stream`]} />
+            </div>
+            <div className="sm:col-span-2">
+              <input
+                type="text"
+                placeholder="Percentage / CGPA"
+                value={edu.percentage || ''}
+                onChange={(e) => change(i, 'percentage', e.target.value)}
+                className={inputClass}
+                style={errStyle(`education.${i}.percentage`)}
+              />
+              <FieldError show={validationErrors[`education.${i}.percentage`]} />
+            </div>
           </div>
         </div>
       ))}
       <button
         type="button"
         onClick={add}
-        className="px-4 py-2 rounded-lg border-2 border-dashed border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary-500 hover:text-primary-600"
+        className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md border border-dashed border-white/15 text-[13px] font-medium text-white/55 hover:border-white/30 hover:text-white hover:bg-white/[0.02] transition-colors"
       >
-        + Add education
+        <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
+        </svg>
+        Add education
       </button>
     </section>
   );

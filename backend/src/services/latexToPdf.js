@@ -7,6 +7,19 @@ import { nanoid } from 'nanoid';
 
 const TEX_FILENAME = 'dossier.tex';
 
+let pdflatexAvailable = null;
+function hasPdflatex() {
+  if (pdflatexAvailable !== null) return pdflatexAvailable;
+  try {
+    const probe = process.platform === 'win32' ? 'where pdflatex' : 'command -v pdflatex';
+    execSync(probe, { stdio: 'ignore' });
+    pdflatexAvailable = true;
+  } catch {
+    pdflatexAvailable = false;
+  }
+  return pdflatexAvailable;
+}
+
 /**
  * Compile LaTeX source to PDF using pdflatex.
  * Requires TeX Live or MiKTeX installed and pdflatex in PATH.
@@ -57,6 +70,11 @@ function compileLatexToPdf(texContent) {
  * @returns {Buffer} PDF buffer
  */
 export function generatePdfFromLatex(dossier, templateId = 'classic') {
+  if (!hasPdflatex()) {
+    const err = new Error('pdflatex not installed');
+    err.code = 'PDFLATEX_MISSING';
+    throw err;
+  }
   const texContent = renderLatex(dossier, templateId);
   return compileLatexToPdf(texContent);
 }
